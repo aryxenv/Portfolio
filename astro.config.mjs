@@ -12,6 +12,13 @@ import { rehypeHeadingAnchors } from "./src/lib/markdown/rehype-heading-anchors"
 export default defineConfig({
   site: "https://aryxenv.dev",
   integrations: [react()],
+  vite: {
+    build: {
+      // @shadergradient/react prebundles Three.js + R3F into one ~1.1 MB ESM
+      // module, which ShaderBackground now loads lazily on idle after paint.
+      chunkSizeWarningLimit: 1200,
+    },
+  },
   markdown: {
     // code fences are highlighted by our own refractor plugin so the Prism
     // `.token.*` classes the blog theme is built on survive

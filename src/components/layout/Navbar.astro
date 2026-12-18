@@ -1,8 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import Icon from "../icons/Icon.astro";
 import { NAV_ITEMS } from "../../data/nav";
 import logo from "./logo.png";
 import "./Navbar.css";
+
+const optimizedLogo = await getImage({
+  src: logo,
+  width: 120,
+  format: "webp",
+  quality: 90,
+});
 
 const pathname = Astro.url.pathname;
 const isHome = pathname === "/";
@@ -20,7 +28,15 @@ const isActive = (item: (typeof NAV_ITEMS)[number]) =>
 
 <nav class="navbar" transition:persist="navbar">
   <a class="navbar-logo" href="/" aria-label="Aryan Shah — back to top">
-    <img src={logo.src} alt="" id="logo" aria-hidden="true" />
+    <img
+      src={optimizedLogo.src}
+      width="60"
+      height="20"
+      decoding="async"
+      alt=""
+      id="logo"
+      aria-hidden="true"
+    />
   </a>
 
   <ul>

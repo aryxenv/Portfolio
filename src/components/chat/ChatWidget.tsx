@@ -1,6 +1,12 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { ChatOverlayBar } from "./ChatOverlayBar";
-import { ChatSidebar } from "./ChatSidebar";
 import { ChatSelectionBadge } from "./ChatSelectionBadge";
 import {
   type ChatMessageData,
@@ -11,12 +17,28 @@ import {
 } from "../../lib/chat-api";
 import "./chat.css";
 
+const LazyChatSidebar = lazy(() => import("./ChatSidebar"));
+
+let sidebarPreloaded = false;
+function preloadChatSidebar() {
+  if (sidebarPreloaded) return;
+  sidebarPreloaded = true;
+  void import("./ChatSidebar");
+}
+
 export const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessageData[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  const openSidebar = useCallback(() => {
+    preloadChatSidebar();
+    setHasOpened(true);
+    setIsOpen(true);
+  }, []);
 
   // Restore session and pull conversation history on initial mount
   useEffect(() => {
@@ -88,7 +110,7 @@ export const ChatWidget: React.FC = () => {
       if (!queryText.trim() || isStreaming) return;
 
       // Automatically open side panel if not already open
-      setIsOpen(true);
+      openSidebar();
       setIsStreaming(true);
 
       const userMsgId = `user-${Date.now()}`;
@@ -129,8 +151,8 @@ export const ChatWidget: React.FC = () => {
             prev.map((msg) =>
               msg.id === assistantMsgId
                 ? { ...msg, content: msg.content + chunk }
-                : msg
-            )
+                : msg,
+            ),
           );
         },
         onEvent: (event) => {
@@ -152,7 +174,7 @@ export const ChatWidget: React.FC = () => {
                   ...msg,
                   blocks,
                 };
-              })
+              }),
             );
           } else if (event.type === "tool_call") {
             setMessages((prev) =>
@@ -161,10 +183,18 @@ export const ChatWidget: React.FC = () => {
                 const blocks = [...(msg.blocks || [])];
                 const blockId = event.call_id || event.id;
                 const existingIdx = blocks.findIndex(
-                  (b) => b.type === "tool_call" && (b.id === blockId || (blockId && b.id.startsWith("temp-") && b.name === event.name))
+                  (b) =>
+                    b.type === "tool_call" &&
+                    (b.id === blockId ||
+                      (blockId &&
+                        b.id.startsWith("temp-") &&
+                        b.name === event.name)),
                 );
 
-                const hasArgs = event.args && (typeof event.args !== "object" || Object.keys(event.args).length > 0);
+                const hasArgs =
+                  event.args &&
+                  (typeof event.args !== "object" ||
+                    Object.keys(event.args).length > 0);
 
                 const existing = blocks[existingIdx];
                 if (existing && existing.type === "tool_call") {
@@ -185,24 +215,28 @@ export const ChatWidget: React.FC = () => {
                   });
                 }
                 return { ...msg, blocks };
-              })
+              }),
             );
           } else if (event.type === "tool_result") {
             setMessages((prev) =>
               prev.map((msg) => {
                 if (msg.id !== assistantMsgId) return msg;
-                const hasArgs = event.args && (typeof event.args !== "object" || Object.keys(event.args).length > 0);
+                const hasArgs =
+                  event.args &&
+                  (typeof event.args !== "object" ||
+                    Object.keys(event.args).length > 0);
                 const blocks = (msg.blocks || []).map((b) =>
-                  b.type === "tool_call" && (b.id === event.call_id || !event.call_id)
+                  b.type === "tool_call" &&
+                  (b.id === event.call_id || !event.call_id)
                     ? {
                         ...b,
                         status: "completed" as const,
                         ...(hasArgs ? { args: event.args } : {}),
                       }
-                    : b
+                    : b,
                 );
                 return { ...msg, blocks };
-              })
+              }),
             );
           }
         },
@@ -210,8 +244,8 @@ export const ChatWidget: React.FC = () => {
           setIsStreaming(false);
           setMessages((prev) =>
             prev.map((msg) =>
-              msg.id === assistantMsgId ? { ...msg, isStreaming: false } : msg
-            )
+              msg.id === assistantMsgId ? { ...msg, isStreaming: false } : msg,
+            ),
           );
         },
         onError: (cleanError) => {
@@ -220,11 +254,17 @@ export const ChatWidget: React.FC = () => {
             prev.map((msg) => {
               if (msg.id !== assistantMsgId) return msg;
               const blocks = (msg.blocks || [])
-                .filter((b) => !(b.type === "text" && b.content.trim() === cleanError.trim()))
+                .filter(
+                  (b) =>
+                    !(
+                      b.type === "text" &&
+                      b.content.trim() === cleanError.trim()
+                    ),
+                )
                 .map((b) =>
                   b.type === "tool_call" && b.status === "running"
                     ? { ...b, status: "error" as const }
-                    : b
+                    : b,
                 );
               return {
                 ...msg,
@@ -233,12 +273,12 @@ export const ChatWidget: React.FC = () => {
                 isStreaming: false,
                 isError: true,
               };
-            })
+            }),
           );
         },
       });
     },
-    [sessionId, isStreaming]
+    [sessionId, isStreaming, openSidebar],
   );
 
   const handleStopStreaming = useCallback(() => {
@@ -247,18 +287,19 @@ export const ChatWidget: React.FC = () => {
       abortControllerRef.current = null;
     }
     setIsStreaming(false);
-    setMessages((prev) =>
-      prev
-        .map((msg) => {
-          if (!msg.isStreaming) return msg;
-          const hasContent = msg.content && msg.content.trim().length > 0;
-          const hasBlocks = msg.blocks && msg.blocks.length > 0;
-          if (!hasContent && !hasBlocks) {
-            return null;
-          }
-          return { ...msg, isStreaming: false };
-        })
-        .filter(Boolean) as ChatMessageData[]
+    setMessages(
+      (prev) =>
+        prev
+          .map((msg) => {
+            if (!msg.isStreaming) return msg;
+            const hasContent = msg.content && msg.content.trim().length > 0;
+            const hasBlocks = msg.blocks && msg.blocks.length > 0;
+            if (!hasContent && !hasBlocks) {
+              return null;
+            }
+            return { ...msg, isStreaming: false };
+          })
+          .filter(Boolean) as ChatMessageData[],
     );
   }, []);
 
@@ -279,19 +320,24 @@ export const ChatWidget: React.FC = () => {
       <ChatOverlayBar
         isOpen={isOpen}
         isStreaming={isStreaming}
-        onOpen={() => setIsOpen(true)}
+        onOpen={openSidebar}
         onSendMessage={handleSendMessage}
         onStopStreaming={handleStopStreaming}
+        onPreload={preloadChatSidebar}
       />
-      <ChatSidebar
-        isOpen={isOpen}
-        messages={messages}
-        isStreaming={isStreaming}
-        onClose={() => setIsOpen(false)}
-        onClear={handleClearChat}
-        onSendMessage={handleSendMessage}
-        onStopStreaming={handleStopStreaming}
-      />
+      {(hasOpened || isOpen) && (
+        <Suspense fallback={null}>
+          <LazyChatSidebar
+            isOpen={isOpen}
+            messages={messages}
+            isStreaming={isStreaming}
+            onClose={() => setIsOpen(false)}
+            onClear={handleClearChat}
+            onSendMessage={handleSendMessage}
+            onStopStreaming={handleStopStreaming}
+          />
+        </Suspense>
+      )}
       <ChatSelectionBadge
         onSendMessage={handleSendMessage}
         isStreaming={isStreaming}
