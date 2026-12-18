@@ -46,12 +46,24 @@ const isActive = (item: (typeof NAV_ITEMS)[number]) =>
   </ul>
 
   <div class="colorModeWrapper">
-    <button type="button" id="perfMode" class="perfModeToggle">
+    <button
+      type="button"
+      id="perfMode"
+      class="perfModeToggle"
+      aria-pressed="true"
+      aria-label="Performance mode: high. Click to turn the animated background off."
+      title="High performance mode (animated background on)"
+    >
       <i class="bx bxs-bolt-circle"></i>
     </button>
   </div>
 </nav>
 
-<button type="button" class="back-to-top hidden" aria-label="Back to top" transition:persist="back-to-top">
+<button
+  type="button"
+  class="back-to-top hidden"
+  aria-label="Back to top"
+  transition:persist="back-to-top"
+>
   <i class="bx bx-chevron-up"></i>
 </button>

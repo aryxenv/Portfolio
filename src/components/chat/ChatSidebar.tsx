@@ -190,6 +190,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
       className={`chat-sidebar ${isOpen ? "is-open" : ""}`}
       aria-label="Aryan AI Chat Panel"
       aria-hidden={!isOpen}
+      inert={!isOpen || undefined}
     >
       {/* Header */}
       <header className="chat-sidebar-header">

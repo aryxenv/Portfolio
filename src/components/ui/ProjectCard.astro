@@ -80,8 +80,10 @@ const statusLabel = STATUS_LABEL[status] ?? "Offline";
       <div class="project-card-status-container">
         <div
           class:list={["project-card-status", `project-card-status-${status}`]}
+          aria-hidden="true"
         />
-        <div class="tooltipDesc">
+        <span class="visually-hidden">Status: {statusLabel}</span>
+        <div class="tooltipDesc" aria-hidden="true">
           <span>{statusLabel}</span>
         </div>
       </div>

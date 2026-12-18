@@ -80,6 +80,7 @@ import "./Experience.css";
                               <button
                                 type="button"
                                 class="see-more see-more-expand"
+                                aria-expanded="false"
                                 data-role-toggle
                               >
                                 See more...
@@ -90,6 +91,7 @@ import "./Experience.css";
                                 <button
                                   type="button"
                                   class="see-more see-more-collapse"
+                                  aria-expanded="true"
                                   data-role-toggle
                                 >
                                   See less...
@@ -111,14 +113,26 @@ import "./Experience.css";
 </section>
 
 <script>
+  import { resizeScroll } from "../../lib/scroll";
+
   // expand/collapse a role's remaining bullets; the visibility itself is CSS
   document.addEventListener("click", (event) => {
-    const toggle = (event.target as Element | null)?.closest(
-      "[data-role-toggle]",
-    );
-    const list = toggle?.closest(".experience-right");
-    if (!list) return;
+    if (!(event.target instanceof Element)) return;
 
-    list.toggleAttribute("data-expanded");
+    const toggle =
+      event.target.closest<HTMLButtonElement>("[data-role-toggle]");
+    const list = toggle?.closest<HTMLElement>(".experience-right");
+    if (!toggle || !list) return;
+
+    const hadFocus = document.activeElement === toggle;
+    const expanded = list.toggleAttribute("data-expanded");
+    resizeScroll();
+
+    if (hadFocus) {
+      const counterpart = list.querySelector<HTMLButtonElement>(
+        expanded ? ".see-more-collapse" : ".see-more-expand",
+      );
+      counterpart?.focus();
+    }
   });
 </script>

@@ -60,6 +60,7 @@ export const ChatOverlayBar: React.FC<ChatOverlayBarProps> = ({
     <div
       className={`chat-overlay-bar ${isOpen ? "is-hidden" : ""}`}
       aria-hidden={isOpen}
+      inert={isOpen || undefined}
     >
       <div className="chat-overlay-input-wrap">
         <textarea
