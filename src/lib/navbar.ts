@@ -95,6 +95,8 @@ function startScrollSpy() {
 
 /** Refreshes everything that depends on which page is showing. */
 export function syncNavbarToRoute() {
+  renderPerfToggle(document.documentElement.dataset.perf === "low");
+
   const { pathname } = window.location;
   const isHome = pathname === "/";
 
@@ -115,27 +117,22 @@ export function syncNavbarToRoute() {
   }
 }
 
-function initPerfToggle() {
+function renderPerfToggle(low: boolean) {
   const button = document.querySelector<HTMLButtonElement>(".perfModeToggle");
   const icon = button?.querySelector("i");
   if (!button || !icon) return;
 
-  const render = (low: boolean) => {
-    icon.className = `bx ${low ? "bx-bolt-circle" : "bxs-bolt-circle"}`;
-    button.setAttribute("aria-pressed", String(!low));
-    button.setAttribute(
-      "aria-label",
-      low
-        ? "Performance mode: low. Click to turn the animated background on."
-        : "Performance mode: high. Click to turn the animated background off.",
-    );
-    button.title = low
-      ? "Low performance mode (animated background off)"
-      : "High performance mode (animated background on)";
-  };
-
-  render(document.documentElement.dataset.perf === "low");
-  button.addEventListener("click", () => render(togglePerfMode() === "low"));
+  icon.className = `bx ${low ? "bx-bolt-circle" : "bxs-bolt-circle"}`;
+  button.setAttribute("aria-pressed", String(!low));
+  button.setAttribute(
+    "aria-label",
+    low
+      ? "Performance mode: low. Click to turn the animated background on."
+      : "Performance mode: high. Click to turn the animated background off.",
+  );
+  button.title = low
+    ? "Low performance mode (animated background off)"
+    : "High performance mode (animated background on)";
 }
 
 export function initNavbar() {
@@ -143,17 +140,27 @@ export function initNavbar() {
   initialized = true;
 
   initScrolledState();
-  initPerfToggle();
+  renderPerfToggle(document.documentElement.dataset.perf === "low");
 
-  document
-    .querySelector(".back-to-top")
-    ?.addEventListener("click", () => scrollToTop());
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
 
-  document.querySelector(".navbar-logo")?.addEventListener("click", (event) => {
-    if (window.location.pathname !== "/") return;
-    // already home: drop any section hash and go back to the top
-    event.preventDefault();
-    history.replaceState(null, "", "/");
-    scrollToTop();
+    if (event.target.closest(".perfModeToggle")) {
+      renderPerfToggle(togglePerfMode() === "low");
+      return;
+    }
+
+    if (event.target.closest(".back-to-top")) {
+      scrollToTop();
+      return;
+    }
+
+    if (event.target.closest(".navbar-logo")) {
+      if (window.location.pathname !== "/") return;
+      // already home: drop any section hash and go back to the top
+      event.preventDefault();
+      history.replaceState(null, "", "/");
+      scrollToTop();
+    }
   });
 }
