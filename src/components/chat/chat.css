@@ -17,7 +17,7 @@
    -------------------------------------------------------------------------- */
 .chat-overlay-bar {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 950;
@@ -112,7 +112,9 @@
   border-radius: 4px;
   cursor: pointer;
   line-height: 1;
-  transition: opacity 0.2s ease-out, transform 0.15s ease-out;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.15s ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -277,7 +279,9 @@
   align-items: center;
   gap: 0.35rem;
   cursor: pointer;
-  transition: opacity 0.2s ease-out, border-color 0.2s ease-out;
+  transition:
+    opacity 0.2s ease-out,
+    border-color 0.2s ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -375,7 +379,10 @@
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out;
+  transition:
+    border-color 0.2s ease-out,
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -558,8 +565,13 @@
 }
 
 @keyframes chatCursorBlink {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -776,7 +788,7 @@
    Sidebar Footer Input
    -------------------------------------------------------------------------- */
 .chat-sidebar-footer {
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(0, 0, 0, 0.95);
   flex-shrink: 0;
@@ -830,9 +842,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Rules: Mobile Full-Screen Overlay vs Desktop Push
+   Responsive Rules: Full-Screen Overlay below 1280px vs Wide Desktop Push
    -------------------------------------------------------------------------- */
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
+  .chat-sidebar {
+    width: min(var(--chat-sidebar-width), 100%);
+  }
+}
+
+@media (max-width: 768px) {
   .chat-sidebar {
     width: 100%;
     left: 0;
@@ -841,11 +859,11 @@
   }
 
   .chat-overlay-input-wrap {
-    width: min(440px, calc(100vw - 4.5rem));
+    width: min(440px, calc(100vw - 5rem));
   }
 
   .chat-overlay-input-wrap:focus-within {
-    width: min(520px, calc(100vw - 4.5rem));
+    width: min(520px, calc(100vw - 5rem));
   }
 }
 
@@ -940,7 +958,9 @@
 .chat-selection-badge-arrow {
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.65);
-  transition: transform 0.2s ease-out, color 0.2s ease-out;
+  transition:
+    transform 0.2s ease-out,
+    color 0.2s ease-out;
   margin-left: 0.1rem;
 }
 

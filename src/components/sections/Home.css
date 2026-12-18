@@ -252,16 +252,15 @@
   font-size: 0.57rem;
 }
 
-@media (max-width: 1180px) {
-  .rotate90deg {
-    margin-left: 0.1rem;
-    margin-top: 0.3rem;
+@media (max-width: 1024px) {
+  .sep-line,
+  .introduction-text {
+    width: 88%;
   }
 
-  .rotate90deg-smaller {
-    font-size: 0.57rem;
-    margin-left: 0.1rem;
-    margin-top: 0.3rem;
+  .introduction-stack-container {
+    min-width: 88%;
+    max-width: 88%;
   }
 }
 
@@ -271,6 +270,7 @@
     border: none;
   }
 
+  .sep-line,
   .introduction-text {
     width: 100%;
   }
@@ -283,7 +283,7 @@
   .recents {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
     width: 100%;
     gap: 1rem;
   }
@@ -291,7 +291,7 @@
   .recentAndProject1 {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
     width: 100%;
     gap: 1rem;
   }
@@ -299,7 +299,7 @@
   .recent {
     display: flex;
     width: 100%;
-    height: 100%;
+    height: auto;
     justify-content: center;
     align-items: center;
   }
@@ -307,11 +307,15 @@
   .project2AndViewProjects {
     display: flex;
     flex-direction: row;
-    height: 100%;
+    align-items: stretch;
+    height: auto;
     width: 100%;
     gap: 1rem;
   }
+
   .viewMoreVertical {
     width: max-content;
+    height: auto;
+    align-self: stretch;
   }
 }

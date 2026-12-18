@@ -23,14 +23,18 @@
 
 .projects-list-container {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: 1fr 1fr;
   gap: 1rem;
 }
 
+.projects-list-container > * {
+  min-width: 0;
+}
+
 .extra-options-container {
   display: grid;
-  grid-template-columns: 8fr max-content;
+  grid-template-columns: minmax(0, 8fr) max-content;
   grid-template-rows: 100%;
   gap: 1rem;
 }
@@ -89,15 +93,32 @@
   width: 24px;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1080px) {
+  .projects-list-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1560px) {
+  body.chat-sidebar-open .projects-list-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
 }
 
 @media (max-width: 768px) {
   #projects {
     padding-bottom: 4rem;
   }
+
   .projects-list-container {
     display: flex;
     flex-direction: column;
+  }
+
+  .extra-options-container {
+    grid-template-rows: auto;
+    align-items: stretch;
   }
 }
