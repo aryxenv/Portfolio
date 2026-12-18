@@ -13,6 +13,7 @@ import { scrollToTop } from "./scroll";
 const ACTIVE = "active";
 
 let spy: IntersectionObserver | null = null;
+let initialized = false;
 
 function navbar() {
   return document.querySelector<HTMLElement>(".navbar");
@@ -25,8 +26,14 @@ function setActive(predicate: (link: HTMLAnchorElement) => boolean) {
   for (const link of links) {
     const active = predicate(link);
     link.classList.toggle(ACTIVE, active);
-    if (active) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+    if (active) {
+      link.setAttribute(
+        "aria-current",
+        link.dataset.navKind === "route" ? "page" : "true",
+      );
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
 
@@ -37,6 +44,18 @@ function initScrolledState() {
     document
       .querySelector(".back-to-top")
       ?.classList.toggle("hidden", !scrolled);
+
+    if (window.location.pathname === "/") {
+      if (window.scrollY < 48) {
+        setActive(() => false);
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24
+      ) {
+        const lastId = SECTION_IDS[SECTION_IDS.length - 1];
+        if (lastId) setActive((link) => link.dataset.navId === lastId);
+      }
+    }
   };
 
   update();
@@ -46,13 +65,15 @@ function initScrolledState() {
 /**
  * Scroll-spy. The section crossing the viewport midline is the active one —
  * the `-50% 0px -50% 0px` margin reduces the viewport to that single line.
+ * `#home` is also observed so scrolling back into the hero clears `#about`.
  */
 function startScrollSpy() {
   spy?.disconnect();
 
-  const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-    (element): element is HTMLElement => element !== null,
-  );
+  const ids = ["home", ...SECTION_IDS];
+  const sections = ids
+    .map((id) => document.getElementById(id))
+    .filter((element): element is HTMLElement => element !== null);
 
   if (sections.length === 0) return;
 
@@ -60,6 +81,10 @@ function startScrollSpy() {
     (entries) => {
       const visible = entries.find((entry) => entry.isIntersecting);
       if (!visible) return;
+      if (visible.target.id === "home") {
+        setActive(() => false);
+        return;
+      }
       setActive((link) => link.dataset.navId === visible.target.id);
     },
     { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
@@ -114,6 +139,9 @@ function initPerfToggle() {
 }
 
 export function initNavbar() {
+  if (initialized) return;
+  initialized = true;
+
   initScrolledState();
   initPerfToggle();
 
@@ -128,6 +156,4 @@ export function initNavbar() {
     history.replaceState(null, "", "/");
     scrollToTop();
   });
-
-  syncNavbarToRoute();
 }
