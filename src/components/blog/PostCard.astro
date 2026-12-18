@@ -1,18 +1,21 @@
 ---
 import { postMeta, type Post } from "../../lib/posts";
+import Reveal from "../ui/Reveal.astro";
 
 interface Props {
   post: Post;
   index?: number;
+  maxTags?: number;
 }
 
-const { post, index = 0 } = Astro.props;
+const { post, index = 0, maxTags = 3 } = Astro.props;
+
+const allTags = [...new Set(post.data.tags)];
+const visibleTags = allTags.slice(0, maxTags);
+const extraCount = allTags.length - visibleTags.length;
 ---
 
-<li
-  data-reveal
-  style={`--reveal-delay: calc(var(--reveal-stagger) * ${index})`}
->
+<Reveal as="li" index={index}>
   <a class="blog-card glow-card" href={`/blog/${post.id}`}>
     <p class="blog-card-meta">
       {
@@ -26,11 +29,18 @@ const { post, index = 0 } = Astro.props;
     <p class="blog-card-summary">{post.data.description}</p>
 
     <p class="blog-card-footer">
-      <span class="blog-tags">{post.data.tags.join(" · ")}</span>
+      <span class="blog-tags-group">
+        <span class="blog-tags">{visibleTags.join(" · ")}</span>
+        {
+          extraCount > 0 && (
+            <span class="blog-tags-more"> · +{extraCount} more</span>
+          )
+        }
+      </span>
       <span class="blog-card-cta">
         Read
         <i class="bx bx-chevron-right"></i>
       </span>
     </p>
   </a>
-</li>
+</Reveal>

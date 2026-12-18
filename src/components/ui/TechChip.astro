@@ -4,16 +4,23 @@ import "./TechChip.css";
 
 interface Props {
   tech: TechKey;
-  id?: number;
+  decorative?: boolean;
 }
 
-const { name, src, alt } = TECH[Astro.props.tech];
-const { id } = Astro.props;
+const { tech, decorative = false } = Astro.props;
+const { name, src, alt } = TECH[tech];
 ---
 
-<div class="stack-component" style={`--position: ${id}`}>
+<div class="stack-component" aria-hidden={decorative ? "true" : undefined}>
   <div class="stack-component-bg">
-    <img src={src} alt={alt} width="19" height="19" loading="lazy" />
+    <img
+      src={src}
+      alt={decorative ? "" : alt}
+      width="19"
+      height="19"
+      loading="lazy"
+      decoding="async"
+    />
   </div>
   <div class="stack-component-txt">{name}</div>
 </div>
