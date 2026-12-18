@@ -10,7 +10,8 @@ import { getPosts } from "../lib/posts";
  * and `/sitemap.xml` is the path already indexed.
  */
 const SITE = "https://aryxenv.dev";
-const SITE_LASTMOD = "2026-02-07";
+const SITE_FALLBACK_LASTMOD = "2026-10-03";
+const DEMO_LASTMOD = "2026-02-07";
 
 interface Entry {
   path: string;
@@ -32,12 +33,17 @@ function url({ path, lastmod, priority }: Entry): string {
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
+  const latestPostDate = posts[0]?.data.date || SITE_FALLBACK_LASTMOD;
+  const siteLastmod =
+    latestPostDate > SITE_FALLBACK_LASTMOD
+      ? latestPostDate
+      : SITE_FALLBACK_LASTMOD;
 
   const entries: Entry[] = [
-    { path: "/", lastmod: SITE_LASTMOD, priority: "1.0" },
+    { path: "/", lastmod: siteLastmod, priority: "1.0" },
     {
       path: "/blog",
-      lastmod: posts[0]?.data.date ?? SITE_LASTMOD,
+      lastmod: latestPostDate,
       priority: "0.9",
     },
 
@@ -47,10 +53,16 @@ export const GET: APIRoute = async () => {
       priority: "0.7",
     })),
 
+    {
+      path: "/anime-waiting-room",
+      lastmod: siteLastmod,
+      priority: "0.8",
+    },
+
     // the demo apps served straight out of public/
     ...getDemoPaths().map((path) => ({
       path,
-      lastmod: SITE_LASTMOD,
+      lastmod: DEMO_LASTMOD,
       priority: "0.8",
     })),
   ];

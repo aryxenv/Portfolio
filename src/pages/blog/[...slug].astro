@@ -16,12 +16,33 @@ export async function getStaticPaths() {
 
 const { post, older, newer } = Astro.props;
 const { Content } = await render(post);
+const uniqueTags = [...new Set(post.data.tags)];
+const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
+
+const blogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  url: postUrl,
+  mainEntityOfPage: postUrl,
+  ...(post.data.date ? { datePublished: post.data.date } : {}),
+  ...(uniqueTags.length > 0 ? { keywords: uniqueTags.join(", ") } : {}),
+  author: {
+    "@type": "Person",
+    name: "Aryan Shah",
+    url: "https://aryxenv.dev/",
+  },
+};
 ---
 
 <BaseLayout
   title={`${post.data.title} | Aryan Shah`}
   description={post.data.description}
   ogType="article"
+  publishedTime={post.data.date || undefined}
+  tags={uniqueTags}
+  jsonLd={blogJsonLd}
 >
   <article class="component blog-post">
     <div class="blog-post-container" data-reveal>
