@@ -20,6 +20,7 @@
   bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(0);
+  max-width: calc(100vw - 1.5rem);
   z-index: 950;
   display: flex;
   align-items: center;
@@ -69,6 +70,7 @@
 /* Modern auto-sizing textarea */
 .chat-overlay-textarea {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none !important;
   outline: none !important;
@@ -811,6 +813,7 @@
 
 .chat-sidebar-textarea {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none !important;
   outline: none !important;
@@ -859,11 +862,11 @@
   }
 
   .chat-overlay-input-wrap {
-    width: min(440px, calc(100vw - 5rem));
+    width: min(440px, calc(100vw - 5.25rem));
   }
 
   .chat-overlay-input-wrap:focus-within {
-    width: min(520px, calc(100vw - 5rem));
+    width: min(520px, calc(100vw - 5.25rem));
   }
 }
 

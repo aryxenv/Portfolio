@@ -72,9 +72,7 @@ async function copy(button: HTMLButtonElement): Promise<void> {
  * the code itself perfectly readable.
  */
 export function initCopyButtons(): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    ".blog-copy[data-copy]",
-  );
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".blog-copy");
 
   buttons.forEach((button) => {
     if (button.dataset.copyBound) return;

@@ -12,6 +12,7 @@
   font-variant: normal;
   line-height: 1;
   vertical-align: -0.125em;
+  pointer-events: none;
 }
 
 .bx::before {
@@ -23,6 +24,7 @@
   background-color: currentColor;
   -webkit-mask: var(--bx-icon) no-repeat center / contain;
   mask: var(--bx-icon) no-repeat center / contain;
+  pointer-events: none;
 }
 
 .bx-bolt-circle {

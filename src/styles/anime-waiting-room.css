@@ -17,6 +17,7 @@
   margin: 0 auto;
   text-align: left;
   height: calc(100dvh - var(--navbar-height) - 3rem);
+  min-height: 360px;
   transition: justify-content 0.3s var(--ease);
 }
 
