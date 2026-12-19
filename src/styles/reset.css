@@ -49,7 +49,10 @@ a {
   opacity: var(--normal-opacity);
   text-decoration: none;
   cursor: pointer;
-  transition: all var(--state-duration) var(--ease);
+  transition:
+    opacity var(--state-duration) var(--ease),
+    color var(--state-duration) var(--ease),
+    border-color var(--state-duration) var(--ease);
 }
 
 a:hover {

@@ -1,8 +1,16 @@
 ---
+import { getImage } from "astro:assets";
 import cvImage from "../../assets/aryan_shah_cv.png";
 import { socials } from "../../data/socials";
 import Reveal from "../ui/Reveal.astro";
 import "./Contact.css";
+
+const optimizedCv = await getImage({
+  src: cvImage,
+  width: 600,
+  format: "webp",
+  quality: 82,
+});
 
 const CV_PDF = "/assets/aryan_shah_cv.pdf";
 const letters = [..."Let's talk!"];
@@ -67,7 +75,7 @@ const year = new Date().getFullYear();
           rel="noopener noreferrer"
         >
           <img
-            src={cvImage.src}
+            src={optimizedCv.src}
             alt="Aryan Shah CV"
             class="photo"
             loading="lazy"

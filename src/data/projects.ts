@@ -6,7 +6,7 @@ export interface Project {
   /** A path starting with `/` is a self-hosted demo under `public/`. */
   websiteLink: string;
   githubLink: string;
-  status: "green" | "orange" | "red" | "none";
+  status: "green" | "yellow" | "red" | "none";
 }
 
 export const projects: Project[] = [

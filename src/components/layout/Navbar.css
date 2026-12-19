@@ -12,9 +12,6 @@
   padding: 1rem;
   height: var(--navbar-height);
   z-index: 1000;
-}
-
-.navbar {
   background-color: transparent;
   backdrop-filter: blur(0);
   -webkit-backdrop-filter: blur(0);
@@ -37,7 +34,7 @@
   flex: 0 0 auto;
   object-fit: contain;
   filter: invert(var(--invertHover));
-  transition: all 0.3s ease-out;
+  transition: opacity 0.3s ease-out;
 }
 
 .navbar-logo {
@@ -74,8 +71,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   margin: 0;
   background: none;
@@ -122,13 +119,10 @@
   text-decoration: none;
   font-size: 0.95rem;
   -webkit-tap-highlight-color: transparent;
-  transition: all 0.3s ease-out;
+  transition: opacity 0.3s ease-out;
 }
 
-.navbar a:hover {
-  opacity: 1;
-}
-
+.navbar a:hover,
 .navbar a.active {
   opacity: 1;
 }
@@ -136,14 +130,14 @@
 .navbar a:focus-visible,
 .navbar-logo:focus-visible,
 .perfModeToggle:focus-visible,
-.back-to-top:focus-visible {
+.back-to-top:not(.hidden):focus-visible {
   opacity: 1;
 }
 
 .back-to-top {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   width: 3rem;
   height: 3rem;
   padding: 0;
@@ -152,39 +146,52 @@
   border-radius: 100%;
   border: var(--border-px) solid var(--primary-color);
   opacity: 0.5;
+  visibility: visible;
   display: flex;
   justify-content: center;
   align-items: center;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-}
-
-.back-to-top {
-  /* opacity: 1; */
   transform: translateY(0);
   z-index: 999;
   transition:
     opacity 0.3s ease-out,
     transform 0.3s ease-out,
-    right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    visibility 0s linear 0s,
+    right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .back-to-top:not(.hidden):hover {
+    opacity: 1;
+  }
 }
 
 .back-to-top.hidden {
   opacity: 0;
-  transform: translateY(100px);
+  visibility: hidden;
+  transform: translateY(calc(100% + 7rem + env(safe-area-inset-bottom, 0px)));
   pointer-events: none;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    visibility 0s linear 0.3s,
+    right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.3s ease-out;
 }
 
-.back-to-top:hover {
-  opacity: 1;
+/* Keep back-to-top stacked cleanly above the floating chat bar on narrower screens */
+@media (max-width: 860px) {
+  .back-to-top {
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
-
-
 
 @media (max-width: 768px) {
   .navbar {
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 
   .navbar a {
@@ -192,6 +199,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
   }
 
   .navbar a svg {
@@ -211,5 +220,25 @@
 
   .colorModeWrapper {
     justify-content: center;
+  }
+
+  .perfModeToggle {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-logo,
+  #logo {
+    flex: 0 0 44px;
+    width: 44px;
+    max-width: 44px;
+  }
+
+  .colorModeWrapper {
+    flex: 0 0 44px;
+    max-width: 44px;
+    min-width: 44px;
   }
 }

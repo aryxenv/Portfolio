@@ -37,11 +37,12 @@ export function formatPostDate(date: string): string {
 /** The `12 March 2026 · 10 min read · azure · openai` line under a title. */
 export function postMeta(post: Post, includeTags = false): string {
   const { date, read_time_minutes: readTime, tags } = post.data;
+  const uniqueTags = [...new Set(tags)];
 
   return [
     formatPostDate(date),
     readTime > 0 ? `${readTime} min read` : "",
-    includeTags && tags.length > 0 ? tags.join(" · ") : "",
+    includeTags && uniqueTags.length > 0 ? uniqueTags.join(" · ") : "",
   ]
     .filter(Boolean)
     .join(" · ");

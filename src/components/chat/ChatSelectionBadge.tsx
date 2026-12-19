@@ -33,8 +33,8 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     if (!el) return false;
     return Boolean(
       el.closest(
-        "input, textarea, [contenteditable], .chat-sidebar, .chat-overlay-bar, .chat-selection-badge"
-      )
+        "input, textarea, [contenteditable], .chat-sidebar, .chat-overlay-bar, .chat-selection-badge",
+      ),
     );
   };
 
@@ -60,8 +60,13 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
       window.location.pathname === "/blog" ||
       window.location.pathname === "/blog/"
     ) {
-      const cardTitle = el.closest(".post-card")?.querySelector("h3, h2, a")?.textContent?.trim();
-      return cardTitle ? `Blog listing (near post: "${cardTitle}")` : "Blog section";
+      const cardTitle = el
+        .closest(".blog-card, .post-card")
+        ?.querySelector("h2, h3")
+        ?.textContent?.trim();
+      return cardTitle
+        ? `Blog listing (near post: "${cardTitle}")`
+        : "Blog section";
     }
 
     // 3. Projects section (#projects)
@@ -80,8 +85,12 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     const experienceSection = el.closest("#experience, .experience");
     if (experienceSection) {
       const expItem = el.closest(".experience-item");
-      const company = expItem?.querySelector(".experience-company-name, h3")?.textContent?.trim();
-      const role = expItem?.querySelector(".experience-role-title, h4")?.textContent?.trim();
+      const company = expItem
+        ?.querySelector(".experience-company, .experience-company-name, h3")
+        ?.textContent?.trim();
+      const role = expItem
+        ?.querySelector(".experience-role-title, h4")
+        ?.textContent?.trim();
       if (company && role) {
         return `Experience section (${company} - ${role})`;
       } else if (company) {
@@ -123,7 +132,9 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     }
 
     // Fallback to cleaned page title
-    const cleanTitle = document.title.replace(/\s*\|\s*Aryan Shah.*$/i, "").trim();
+    const cleanTitle = document.title
+      .replace(/\s*\|\s*Aryan Shah.*$/i, "")
+      .trim();
     return cleanTitle ? `${cleanTitle} section` : "portfolio";
   };
 
@@ -133,14 +144,18 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     coords: BadgeCoords | null;
     context: string;
   } => {
-    if (typeof window === "undefined") return { text: "", coords: null, context: "" };
+    if (typeof window === "undefined")
+      return { text: "", coords: null, context: "" };
 
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
       return { text: "", coords: null, context: "" };
     }
 
-    if (isExcludedNode(selection.anchorNode) || isExcludedNode(selection.focusNode)) {
+    if (
+      isExcludedNode(selection.anchorNode) ||
+      isExcludedNode(selection.focusNode)
+    ) {
       return { text: "", coords: null, context: "" };
     }
 
@@ -154,7 +169,12 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     const rects = range.getClientRects();
     const boundingRect = range.getBoundingClientRect();
 
-    if (!rects || rects.length === 0 || boundingRect.width === 0 || boundingRect.height === 0) {
+    if (
+      !rects ||
+      rects.length === 0 ||
+      boundingRect.width === 0 ||
+      boundingRect.height === 0
+    ) {
       return { text: "", coords: null, context: "" };
     }
 
@@ -177,7 +197,10 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     }
 
     // Anchor at the bottom-right of the selected text area
-    const anchorX = Math.max(lastRect.right, Math.min(boundingRect.right, lastRect.right + 16));
+    const anchorX = Math.max(
+      lastRect.right,
+      Math.min(boundingRect.right, lastRect.right + 16),
+    );
     const anchorY = boundingRect.bottom;
 
     const badgeWidth = badgeRef.current?.offsetWidth || 220;
@@ -187,13 +210,16 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     let left = anchorX - badgeWidth + 12;
     left = Math.max(
       VIEWPORT_PADDING,
-      Math.min(left, window.innerWidth - badgeWidth - VIEWPORT_PADDING)
+      Math.min(left, window.innerWidth - badgeWidth - VIEWPORT_PADDING),
     );
 
     // Vertically position below bottom edge, flipping above if near viewport bottom
     let top = anchorY + VERTICAL_OFFSET;
     if (top + badgeHeight > window.innerHeight - VIEWPORT_PADDING) {
-      top = Math.max(VIEWPORT_PADDING, boundingRect.top - badgeHeight - VERTICAL_OFFSET);
+      top = Math.max(
+        VIEWPORT_PADDING,
+        boundingRect.top - badgeHeight - VERTICAL_OFFSET,
+      );
     }
 
     return {
@@ -295,7 +321,8 @@ export const ChatSelectionBadge: React.FC<ChatSelectionBadgeProps> = ({
     const trimmedText = selectedText.trim();
     const contextDesc = contextInfo.trim();
     const articlePrefix =
-      contextDesc.startsWith("Blog post") || contextDesc.startsWith("Project demo")
+      contextDesc.startsWith("Blog post") ||
+      contextDesc.startsWith("Project demo")
         ? ""
         : "the ";
 

@@ -6,6 +6,7 @@ interface ChatOverlayBarProps {
   onOpen: () => void;
   onSendMessage: (text: string) => void;
   onStopStreaming?: () => void;
+  onPreload?: () => void;
 }
 
 export const ChatOverlayBar: React.FC<ChatOverlayBarProps> = ({
@@ -14,6 +15,7 @@ export const ChatOverlayBar: React.FC<ChatOverlayBarProps> = ({
   onOpen,
   onSendMessage,
   onStopStreaming,
+  onPreload,
 }) => {
   const [value, setValue] = useState("");
   const [isMobile, setIsMobile] = useState(false);
@@ -60,6 +62,9 @@ export const ChatOverlayBar: React.FC<ChatOverlayBarProps> = ({
     <div
       className={`chat-overlay-bar ${isOpen ? "is-hidden" : ""}`}
       aria-hidden={isOpen}
+      inert={isOpen || undefined}
+      onPointerEnter={onPreload}
+      onFocus={onPreload}
     >
       <div className="chat-overlay-input-wrap">
         <textarea

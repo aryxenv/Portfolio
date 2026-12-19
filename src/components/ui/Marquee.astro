@@ -27,7 +27,11 @@ const strip = Array.from({ length: repeat }, () => items).flat();
         ? "marquee-wrapper"
         : "marquee-wrapper-reverse"}
     >
-      {strip.map((tech) => <TechChip tech={tech} />)}
+      {
+        strip.map((tech, index) => (
+          <TechChip tech={tech} decorative={index >= items.length} />
+        ))
+      }
     </div>
   </div>
 </div>

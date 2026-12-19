@@ -28,9 +28,15 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
   onStopStreaming,
 }) => {
   const [inputValue, setInputValue] = useState("");
+  const [entered, setEntered] = useState(false);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   // Auto-scroll strictly within the chat messages container without touching window/body
   const scrollToBottom = useCallback((smooth = true) => {
@@ -187,9 +193,10 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
   return (
     <aside
       ref={sidebarRef}
-      className={`chat-sidebar ${isOpen ? "is-open" : ""}`}
+      className={`chat-sidebar ${isOpen && entered ? "is-open" : ""}`}
       aria-label="Aryan AI Chat Panel"
       aria-hidden={!isOpen}
+      inert={!isOpen || undefined}
     >
       {/* Header */}
       <header className="chat-sidebar-header">
@@ -198,13 +205,21 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
           <h2 className="chat-header-title">Aryan AI</h2>
           <span className="chat-header-badge">
             <img
-              src="/assets/foundry.png"
+              src="/assets/foundry.webp"
+              width={15}
+              height={15}
+              loading="lazy"
+              decoding="async"
               alt=""
               className="chat-badge-logo"
               aria-hidden="true"
             />
             <img
               src="/assets/openai.svg"
+              width={15}
+              height={15}
+              loading="lazy"
+              decoding="async"
               alt=""
               className="chat-badge-logo"
               aria-hidden="true"
@@ -305,3 +320,5 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
     </aside>
   );
 };
+
+export default ChatSidebar;

@@ -28,17 +28,19 @@ const moreAboutMe = `\n\nI like turning customer problems into **Azure AI app de
               Thomas More University of Applied Sciences, currently working as a <strong
                 class="highlight">Microsoft Consultant</strong
               > at <strong class="highlight">PwC Belgium</strong>. Previously
-              having interned at <strong class="highlight">Microsoft</strong> as
-              a <strong class="highlight"
+              having interned at <strong class="highlight">Microsoft</strong> as a
+              <strong class="highlight"
                 >Solutions Engineer Intern (AI Apps / Data)</strong
               >.<button
                 type="button"
                 class="see-more see-more-expand"
+                aria-expanded="false"
                 data-bio-toggle>See more...</button
               ><span class="bio-more"
                 ><Emphasis text={moreAboutMe} /><button
                   type="button"
                   class="see-more see-more-collapse"
+                  aria-expanded="true"
                   data-bio-toggle>See less...</button
                 ></span
               >
@@ -98,6 +100,7 @@ const moreAboutMe = `\n\nI like turning customer problems into **Azure AI app de
                 TECH_CATEGORIES.map((category, index) => (
                   <button
                     type="button"
+                    aria-pressed={index === 0 ? "true" : "false"}
                     class:list={[
                       "technologies-category-option",
                       index === 0 && "active",
@@ -170,16 +173,32 @@ const moreAboutMe = `\n\nI like turning customer problems into **Azure AI app de
 </section>
 
 <script>
+  import { resizeScroll } from "../../lib/scroll";
   import { initTechSwitcher } from "../../lib/tech-switcher";
 
   document.addEventListener("astro:page-load", () => {
     initTechSwitcher();
 
-    document.querySelector("[data-bio]")?.addEventListener("click", (event) => {
-      const target = event.target as Element | null;
-      if (!target?.closest("[data-bio-toggle]")) return;
+    const bio = document.querySelector<HTMLElement>("[data-bio]");
+    if (!bio || bio.dataset.bioBound) return;
+    bio.dataset.bioBound = "true";
 
-      target.closest("[data-bio]")?.toggleAttribute("data-expanded");
+    bio.addEventListener("click", (event) => {
+      const toggle = (
+        event.target as Element | null
+      )?.closest<HTMLButtonElement>("[data-bio-toggle]");
+      if (!toggle) return;
+
+      const hadFocus = document.activeElement === toggle;
+      const expanded = bio.toggleAttribute("data-expanded");
+      resizeScroll();
+
+      if (hadFocus) {
+        const counterpart = bio.querySelector<HTMLButtonElement>(
+          expanded ? ".see-more-collapse" : ".see-more-expand",
+        );
+        counterpart?.focus();
+      }
     });
   });
 </script>

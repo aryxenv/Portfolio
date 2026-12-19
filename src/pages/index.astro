@@ -4,12 +4,50 @@ import Contact from "../components/sections/Contact.astro";
 import Experience from "../components/sections/Experience.astro";
 import Home from "../components/sections/Home.astro";
 import Projects from "../components/sections/Projects.astro";
+import { socials } from "../data/socials";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const sameAs = socials
+  .map((s) => s.url)
+  .filter((url) => url.startsWith("https://"));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Aryan Shah",
+    url: "https://aryxenv.dev/",
+    jobTitle: "Microsoft Consultant",
+    worksFor: {
+      "@type": "Organization",
+      name: "PwC Belgium",
+      url: "https://www.pwc.be/",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Thomas More University of Applied Sciences",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Antwerp",
+      addressCountry: "BE",
+    },
+    sameAs,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Aryan Shah — Portfolio",
+    url: "https://aryxenv.dev/",
+  },
+];
 ---
 
 <BaseLayout
   title="Portfolio | Aryan Shah"
-  description="Aryan Shah, ex-Solutions Engineer Intern (Applications + AI/ML) at Microsoft. Data Science graduate building full-stack apps, agentic AI and Azure AI demos."
+  description="Aryan Shah, Microsoft Consultant at PwC Belgium and ex-Solutions Engineer Intern (AI Apps / Data) at Microsoft. Data Science graduate building Azure AI apps, agentic AI, and full-stack projects."
+  preconnectOrigins={["https://img.icons8.com"]}
+  jsonLd={jsonLd}
 >
   <div class="section-slot"><Home /></div>
   <div class="section-slot"><About /></div>
@@ -21,6 +59,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <script>
   import { initProjectCards } from "../lib/project-cards";
 
-  initProjectCards();
   document.addEventListener("astro:page-load", initProjectCards);
 </script>

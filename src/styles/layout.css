@@ -5,7 +5,8 @@ body {
 .page {
   max-width: 1280px;
   width: 90%;
-  margin: calc(var(--navbar-height) + 1.5rem) auto 3rem;
+  margin: calc(var(--navbar-height) + 1.5rem) auto
+    calc(5.5rem + env(safe-area-inset-bottom, 0px));
   text-align: center;
   transition:
     max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -40,12 +41,18 @@ body {
 
 @media (max-width: 1180px) {
   .page {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
-/* Chat sidebar push behavior: pushes screen on desktop, full-screen overlay on smaller devices */
-@media (min-width: 1024px) {
+@media (max-width: 768px) {
+  .component {
+    min-height: auto;
+  }
+}
+
+/* Chat sidebar push behavior: pushes screen on wide desktops, overlay below 1280px */
+@media (min-width: 1280px) {
   body.chat-sidebar-open {
     padding-right: var(--chat-sidebar-width, 420px);
   }
@@ -57,9 +64,13 @@ body {
   body.chat-sidebar-open .back-to-top {
     right: calc(var(--chat-sidebar-width, 420px) + 1rem);
   }
+
+  body.chat-sidebar-open .chat-overlay-bar {
+    left: calc((100% - var(--chat-sidebar-width, 420px)) / 2);
+  }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   body.chat-sidebar-open {
     overflow: hidden;
   }

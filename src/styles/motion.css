@@ -66,6 +66,8 @@ html[data-perf="low"] .gradient-animation {
   color: var(--primary-color);
 }
 
+html[data-perf="low"] .marquee-wrapper,
+html[data-perf="low"] .marquee-wrapper-reverse,
 html[data-perf="low"] .experience-timeline-dot-active::before,
 html[data-perf="low"] .experience-timeline-dot-active::after {
   animation: none;
