@@ -130,7 +130,7 @@
 .navbar a:focus-visible,
 .navbar-logo:focus-visible,
 .perfModeToggle:focus-visible,
-.back-to-top:focus-visible {
+.back-to-top:not(.hidden):focus-visible {
   opacity: 1;
 }
 
@@ -146,6 +146,7 @@
   border-radius: 100%;
   border: var(--border-px) solid var(--primary-color);
   opacity: 0.5;
+  visibility: visible;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -156,18 +157,28 @@
   transition:
     opacity 0.3s ease-out,
     transform 0.3s ease-out,
+    visibility 0s linear 0s,
     right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     bottom 0.3s ease-out;
 }
 
-.back-to-top.hidden {
-  opacity: 0;
-  transform: translateY(100px);
-  pointer-events: none;
+@media (hover: hover) {
+  .back-to-top:not(.hidden):hover {
+    opacity: 1;
+  }
 }
 
-.back-to-top:hover {
-  opacity: 1;
+.back-to-top.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(100% + 7rem + env(safe-area-inset-bottom, 0px)));
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    visibility 0s linear 0.3s,
+    right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.3s ease-out;
 }
 
 /* Keep back-to-top stacked cleanly above the floating chat bar on narrower screens */

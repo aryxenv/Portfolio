@@ -41,9 +41,13 @@ function initScrolledState() {
   const update = () => {
     const scrolled = window.scrollY > 0;
     navbar()?.classList.toggle("scrolled", scrolled);
-    document
-      .querySelector(".back-to-top")
-      ?.classList.toggle("hidden", !scrolled);
+    const backToTop = document.querySelector<HTMLElement>(".back-to-top");
+    if (backToTop) {
+      backToTop.classList.toggle("hidden", !scrolled);
+      if (!scrolled && document.activeElement === backToTop) {
+        backToTop.blur();
+      }
+    }
 
     if (window.location.pathname === "/") {
       if (window.scrollY < 48) {
