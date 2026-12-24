@@ -12,7 +12,7 @@ tags:
   - "frontend"
   - "backend"
   - "devops"
-summary: "Comprehensive 5-tier technical skill catalog covering 38+ technologies, programming languages, AI/ML frameworks, cloud infrastructure, and 7 official Microsoft and GitHub certifications."
+summary: "Comprehensive 5-tier technical skill catalog covering 38+ technologies, programming languages, AI/ML frameworks, cloud infrastructure, and 9 official Microsoft and GitHub certifications."
 source: "src/data/tech-stack.ts"
 ---
 
@@ -109,11 +109,13 @@ Aryan leverages professional tooling to ensure code quality, reproducible enviro
 
 ## Official Professional Certifications & Credentials
 
-Aryan holds seven official certifications issued by Microsoft and GitHub, validating both foundational cloud and advanced AI/developer expertise:
+Aryan holds nine official certifications issued by Microsoft and GitHub, validating both foundational cloud and advanced AI/developer expertise:
 
 | Certification Title | Issuing Body | Credential ID | Certificate No. | Issue Date | Expiry Date | Status |
 |---|---|---|---|---|---|---|
-| **Microsoft Certified: Azure AI Cloud Developer Associate** | Microsoft | `D6F7E189685D14F8` | `56C646-013Z15` | Aug 26, 2026 | Aug 27, 2027 | Active |
+| **Microsoft Certified: Agentic AI Business Solutions Architect Expert (AB-100)** | Microsoft | `83410A522B77898A` | `0P9361-937AA5` | Nov 29, 2026 | Nov 30, 2027 | Active |
+| **Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)** | Microsoft | `B032D5532E5DBDD9` | `4AB215-46O7B4` | Nov 2, 2026 | Nov 3, 2027 | Active |
+| **Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)** | Microsoft | `D6F7E189685D14F8` | `56C646-013Z15` | Aug 26, 2026 | Aug 27, 2027 | Active |
 | **Microsoft Certified: Azure AI Fundamentals (AI-900 / AI-901)** | Microsoft | `F3234F5D2510979A` | `A49BEK-2C5C11` | Feb 1, 2026 | Lifetime | Active |
 | **Microsoft Certified: Azure Data Fundamentals (DP-900)** | Microsoft | `B169A1BA5E38BF8C` | `81D6YE-166184` | Feb 15, 2026 | Lifetime | Active |
 | **Microsoft Certified: Azure Fundamentals (AZ-900)** | Microsoft | `79FBB3F13CC2D6C0` | `EC9B19-9068ZD` | Jan 2, 2026 | Lifetime | Active |
