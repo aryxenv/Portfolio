@@ -10,4 +10,5 @@
 @import "./blog/post.css";
 @import "./blog/prose.css";
 @import "./blog/code.css";
+@import "./blog/lightbox.css";
 @import "./blog/responsive.css";

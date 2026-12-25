@@ -1,0 +1,176 @@
+/*
+ * Blog image lightbox.
+ *
+ * Adheres strictly to "The Instrument Panel" (DESIGN.md):
+ *   - Pure #000000 backdrop darkening via opacity (no backdrop-filter, no blur)
+ *   - 1px hairline border, 5px corner radius, zero box-shadow
+ *   - Two-state top-right close control: 0.5 at rest -> 1 on hover/focus
+ *   - Smooth ease-out open/close FLIP motion over --state-duration (0.3s)
+ */
+
+html.lightbox-open {
+  overflow: hidden;
+  padding-right: var(--lightbox-scrollbar-gap, 0px);
+}
+
+.blog-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--primary-color);
+  overflow: hidden;
+}
+
+.blog-lightbox::backdrop {
+  background: transparent;
+}
+
+.blog-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-color);
+  opacity: 0;
+  transition: opacity var(--state-duration) var(--ease);
+  will-change: opacity;
+}
+
+.blog-lightbox.is-open .blog-lightbox-backdrop {
+  opacity: 0.92;
+}
+
+.blog-lightbox-close {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: var(--border-px) solid var(--primary-color);
+  border-radius: 5px;
+  color: var(--primary-color);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--state-duration) var(--ease);
+}
+
+.blog-lightbox.is-open .blog-lightbox-close {
+  opacity: var(--normal-opacity);
+  pointer-events: auto;
+}
+
+.blog-lightbox.is-open .blog-lightbox-close:hover,
+.blog-lightbox.is-open .blog-lightbox-close:focus-visible {
+  opacity: var(--hover-opacity);
+}
+
+.blog-lightbox-close i {
+  font-size: 1.425rem; /* ×1.5 */
+  line-height: 1;
+}
+
+.blog-lightbox-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(4.5rem, 8vh, 5.25rem) clamp(1rem, 4vw, 3rem)
+    clamp(2rem, 5vh, 3rem);
+  cursor: zoom-out;
+}
+
+.blog-lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.blog-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 1440px);
+  max-height: calc(100dvh - 10.5rem);
+  object-fit: contain;
+  border: var(--border-px) solid
+    rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.5);
+  border-radius: 5px;
+  cursor: zoom-out;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition:
+    transform var(--state-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--state-duration) var(--ease);
+}
+
+.blog-lightbox.is-closing-fade .blog-lightbox-image {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.blog-lightbox-caption {
+  max-width: 65ch;
+  font-size: 0.855rem; /* ×0.9 */
+  line-height: 1.6;
+  color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.7);
+  text-align: center;
+  opacity: 0;
+  cursor: text;
+  transition: opacity var(--state-duration) var(--ease);
+}
+
+.blog-lightbox.is-open .blog-lightbox-caption {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .blog-lightbox-stage {
+    padding: calc(4.25rem + env(safe-area-inset-top, 0px)) 0.75rem
+      calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .blog-lightbox-image {
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 9.5rem);
+  }
+}
+
+@media (max-height: 520px) {
+  .blog-lightbox-stage {
+    padding: 3.75rem 1rem 1rem;
+  }
+
+  .blog-lightbox-image {
+    max-height: calc(100dvh - 6.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-lightbox-backdrop,
+  .blog-lightbox-close,
+  .blog-lightbox-image,
+  .blog-lightbox-caption {
+    transition: none;
+  }
+}
