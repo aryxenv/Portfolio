@@ -1,21 +1,19 @@
 ---
 import { postMeta, type Post } from "../../lib/posts";
-import Reveal from "../ui/Reveal.astro";
 
 interface Props {
   post: Post;
-  index?: number;
   maxTags?: number;
 }
 
-const { post, index = 0, maxTags = 3 } = Astro.props;
+const { post, maxTags = 3 } = Astro.props;
 
 const allTags = [...new Set(post.data.tags)];
 const visibleTags = allTags.slice(0, maxTags);
 const extraCount = allTags.length - visibleTags.length;
 ---
 
-<Reveal as="li" index={index}>
+<li>
   <a class="blog-card glow-card" href={`/blog/${post.id}`}>
     <p class="blog-card-meta">
       {
@@ -43,4 +41,4 @@ const extraCount = allTags.length - visibleTags.length;
       </span>
     </p>
   </a>
-</Reveal>
+</li>
