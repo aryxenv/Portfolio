@@ -75,6 +75,10 @@ const blogJsonLd = {
 
 <script>
   import { initCopyButtons } from "../../lib/copy-button";
+  import { initImageLightbox } from "../../lib/image-lightbox";
 
-  document.addEventListener("astro:page-load", initCopyButtons);
+  document.addEventListener("astro:page-load", () => {
+    initCopyButtons();
+    initImageLightbox();
+  });
 </script>

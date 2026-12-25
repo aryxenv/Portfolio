@@ -23,6 +23,16 @@ export function resizeScroll() {
   lenisInstance?.resize();
 }
 
+/** Pauses Lenis smooth scrolling while a modal surface owns the viewport. */
+export function stopScroll() {
+  lenisInstance?.stop();
+}
+
+/** Resumes Lenis smooth scrolling after a modal surface closes. */
+export function startScroll() {
+  lenisInstance?.start();
+}
+
 export function scrollToTop(immediate = false) {
   const instant = immediate || prefersReducedMotion();
 

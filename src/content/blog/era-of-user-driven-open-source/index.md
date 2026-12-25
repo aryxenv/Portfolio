@@ -72,7 +72,7 @@ Check the huggingface_hub version vs bigvgan_v2's from_pretrained/_from_pretrain
 Prefer a minimal, reversible fix (only touch code if needed, keep changes minimal).
 ```
 
-</details><br>
+</details>
 
 ### 2. local diagnosis, minimal patch, and real verification
 

@@ -217,6 +217,21 @@
 
 /* images ship alongside the markdown in the post's assets/ folder */
 
+.blog-image-trigger {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  border-radius: 5px;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
 .blog-image {
   display: block;
   max-width: 100%;
@@ -224,6 +239,12 @@
   border: var(--border-px) solid
     rgba(var(--primary-r), var(--primary-g), var(--primary-b), 0.5);
   border-radius: 5px;
+  transition: border-color var(--state-duration) var(--ease);
+}
+
+.blog-image-trigger:hover .blog-image,
+.blog-image-trigger:focus-visible .blog-image {
+  border-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), 1);
 }
 
 /* tables */
